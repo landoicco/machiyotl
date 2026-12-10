@@ -22,7 +22,7 @@
 - 🔧 Hardware comes from `nixos-generate-config --no-filesystems`, kept in the VM's `/etc/nixos`; no `--impure`.
 - 💽 disko partitions the disk from `modules/disk.nix`.
 - 📅 `stateVersion` lives in each VM's `configuration.nix`: set at install, never changed.
-- 🏷️ Track stable (`nixos-26.05`, `release-26.05`); on each NixOS release, bump both and the template's `stateVersion`.
+- 🏷️ Track stable (`nixos-26.11`, `release-26.11`); on each NixOS release, bump both and the template's `stateVersion`.
 - 🤖 The one exception: Claude Code and Cursor come from a `nixpkgs-unstable` input, through an overlay, to stay close to their fast upstream releases. Still pinned in `flake.lock`; nixpkgs turns off their self-updaters. Not the official installers, which update outside the lock.
 
 ## 🖥️ VMs
