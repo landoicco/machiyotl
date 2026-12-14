@@ -62,8 +62,8 @@ The i3 config comes from home-manager, with **Win** as the modifier
 | `Mod+f`           | Fullscreen on and off                     |
 | `Mod+Shift+e`     | Log out                                   |
 
-- 🖼️ Wallpaper: run `nitrogen` (`Mod+d`), add a folder and pick an image with
-  **Zoomed Fill**; it stays across logins.
+- 🖼️ Wallpaper: run `feh --bg-fill <image>` in a terminal; it stays across
+  logins.
 - 📁 Files: `pcmanfm`. There is no trash: deleting is for good.
 - 🎨 polybar colors are Gruvbox; change any of `bg`, `surface`, `fg`,
   `muted`, `dim` or `accent` in `configuration.nix`, e.g.
