@@ -41,7 +41,7 @@
 - 📁 Doom and p10k configs are plain files copied once to `~/.config/doom` and `~/.p10k.zsh`.
 - 🧠 Doom uses tree-sitter but no LSP; language tooling comes from each project's flake.
 - 🧩 VS Code is installed only; extensions and settings are unmanaged.
-- 🤖 Claude Code is opt-in (`nix-vm.claudeCode.enable`, commented out in the template), not in the profile. Its `CLAUDE.md` and `settings.json` are copied to `~/.claude` on the first rebuild that finds them missing, so Claude and the user can edit them; credentials, memory and plugins stay out of the repo, and each VM logs in once.
+- 🤖 Claude Code is opt-in (`nix-vm.claudeCode.enable`, commented out in the template), not in the profile. Its `CLAUDE.md`, `settings.json`, the `batch-limit` hook, the `docs-gardener` agent and the `handoff` skill are copied to `~/.claude` on the first rebuild that finds each file missing, so Claude and the user can edit them; credentials, memory and plugins stay out of the repo, and each VM logs in once.
 - 🖱️ Cursor is opt-in the same way (`nix-vm.cursor.enable`); like VS Code, its settings and extensions are unmanaged.
 - 🧹 Weekly Nix GC (older than 7 days), store optimisation and Docker auto-prune, unused images included (`--all`).
 
