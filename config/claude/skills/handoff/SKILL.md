@@ -15,13 +15,21 @@ Leave the repo so a fresh Claude, reading only the docs, knows what was done, wh
 | `AGENTS.md` | How do we work here? Layout, checks, conventions, pointer to the state | Rarely |
 | `docs/roadmap.md` | Where are we, what's next? | Every session |
 | `docs/decisions.md` | Why is it like this? What was rejected or deferred? | Append only |
+| `docs/adr/` (optional) | Why is it built this way? Big technical decisions | Rarely, one file each |
 
 `CLAUDE.md` is a single line: `@AGENTS.md`. The formats below are fixed, the same in every repo.
+Only titles and intros may follow the repo's style (e.g. an emoji in a title).
+
+Where a decision goes:
+- **ADR** (`docs/adr/NNNN-slug.md`): it shapes the structure, stack or tooling, or is hard to reverse.
+- **`decisions.md`** (`D-NNN`): everything else, including rejected and deferred ideas.
+
+A repo without big decisions has no `docs/adr/`. Create it with the first ADR.
 
 ## 1. Check conformance
 - Missing files: create them from the formats below, and `CLAUDE.md` as `@AGENTS.md` if missing.
 - Missing "Where we are" pointer in `AGENTS.md`: add it.
-- Existing files that don't follow the formats: **stop**. Don't update the state on top of them,
+- Existing files (including `docs/adr/` and its index) that don't follow the formats: **stop**. Don't update the state on top of them,
   and don't rewrite them silently. Propose a migration as a separate change (its own commit or PR),
   mapping each old section to its new place, and wait for the user.
 - When migrating, update every link to the old anchors (`grep -rn 'decisions.md#'`, and the same for roadmap.md).
@@ -29,15 +37,19 @@ Leave the repo so a fresh Claude, reading only the docs, knows what was done, wh
 ## 2. Gather
 - This conversation: what was done, decided, rejected, deferred, left half-done, and what waits on the user.
   Only record work on this repo.
-- `git status -sb` and `git log main..HEAD --oneline`: branch and uncommitted work.
+- `git status -sb` and `git log <default branch>..HEAD --oneline`: branch and uncommitted work.
 
 ## 3. Write
 - Update "Now": branch, done, in progress, next steps, open questions, today's date.
 - Move finished items to "Done", one line each. Prune what no longer matters.
 - Append decisions, **rejected ideas and deferred ones** to `decisions.md` with the next ID.
   Never edit or delete an old entry: write a new one and mark the old `Superseded by D-NNN`.
+- A big decision from this session gets a new ADR instead, plus a row in `docs/adr/README.md`.
+  Accepted ADRs are never edited, except their status: a new ADR supersedes the old one,
+  and the old one's row in the index gets the new status too.
+- A `D-NNN` that turns out to be big: write an ADR for it and mark the entry `Superseded by ADR NNNN`.
 - Absolute dates only. Don't repeat what git log or the code already says.
-- One-line bullets. Long rationale goes in `decisions.md`; reference it as `D-NNN`.
+- One-line bullets. Long rationale goes in `decisions.md` or an ADR; reference it as `D-NNN` or `ADR NNNN`.
 - Keep "Now" under ~25 lines.
 
 ## 4. Propose a reorder of "Next", only with a reason
@@ -46,16 +58,12 @@ or a decision from this session changes priorities. Show in chat the current ord
 the proposed one, and the reason for each move. Apply it only if the user says yes.
 No reason, no proposal.
 
-## 5. Split decisions when they grow
-If `decisions.md` has more than ~30 entries or ~400 lines, move each entry to
-`docs/decisions/NNN-slug.md` and turn `decisions.md` into the index table below. IDs never change.
-
-## 6. Never write (repos may be public)
+## 5. Never write (repos may be public)
 Account IDs, ARNs, real resource names, endpoints, tokens, keys, emails, people's names,
 IPs, hostnames, local paths (`/home/...`), anything the project marks private.
 Describe, don't copy: "the private art bucket", not its name.
 
-## 7. Check
+## 6. Check
 - Run `bash ~/.claude/skills/handoff/check-sensitive.sh` from the repo root.
   If it flags anything, stop and show the lines to the user; don't decide alone.
 - Test: could a fresh Claude act within 5 minutes from these docs alone? If not, fill the gap.
@@ -68,7 +76,7 @@ Describe, don't copy: "the private art bucket", not its name.
 ## Where we are
 - At the start of a session, read "Now" in docs/roadmap.md.
 - At the end of every step, update it.
-- Before proposing something, check docs/decisions.md: it may already be decided, rejected or deferred.
+- Before proposing something, check docs/decisions.md (and docs/adr/, if present): it may already be decided, rejected or deferred.
 ```
 
 ### `docs/roadmap.md`
@@ -99,10 +107,13 @@ Ideas not scheduled yet, no commitment, one line each.
 One line per PR or release, newest first.
 ```
 
-### `docs/decisions.md` entry
+### `docs/decisions.md`
+Starts with `# Decisions`, then, if the repo has ADRs, the line
+`Big technical decisions live as ADRs in [docs/adr/](adr/README.md).` Entries follow, oldest first:
+
 ```markdown
 ### D-NNN · YYYY-MM-DD · Title
-- **Status:** Accepted | Rejected | Deferred | Superseded by D-NNN
+- **Status:** Accepted | Rejected | Deferred | Superseded by D-NNN | Superseded by ADR NNNN
 - **Context:** one line on the problem.
 - **Decision:** what we chose (or the idea, if rejected or deferred).
 - **Why:** the reason that tipped it.
@@ -110,9 +121,30 @@ One line per PR or release, newest first.
 - **Revisit when:** the trigger to reconsider it. (Deferred only)
 ```
 
-### `docs/decisions.md` as an index (after the split)
+### ADR: `docs/adr/NNNN-slug.md`
 ```markdown
-| ID | Status | Decision |
+# NNNN. Title
+
+**Date:** YYYY-MM-DD
+**Status:** Accepted | Superseded by [NNNN](NNNN-slug.md)
+
+## Context
+A few lines: the problem and the forces at play.
+
+## Decision
+What we chose.
+
+## Consequences
+What it costs and what it enables.
+```
+
+A record that replaces another adds `Supersedes [NNNN](NNNN-slug.md).` under its Status.
+
+### `docs/adr/README.md`
+```markdown
+# Architecture decision records
+
+| ADR | Decision | Status |
 |---|---|---|
-| [D-012](decisions/012-slug.md) | Superseded by D-019 | Title |
+| [0001](0001-slug.md) | Title | Accepted |
 ```
