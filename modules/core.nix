@@ -19,7 +19,7 @@
   boot.loader.grub.configurationLimit = 5;
 
   # Each VM's flake sets its own
-  networking.hostName = lib.mkDefault "nix-vm";
+  networking.hostName = lib.mkDefault "machiyotl";
   networking.networkmanager.enable = true;
 
   time.timeZone = "America/Mexico_City";

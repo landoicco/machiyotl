@@ -7,7 +7,7 @@
 }:
 
 {
-  options.nix-vm.vboxResize.afterResize = lib.mkOption {
+  options.machiyotl.vboxResize.afterResize = lib.mkOption {
     type = lib.types.lines;
     default = "";
     description = "Commands to run at login and after each resize.";
@@ -24,7 +24,7 @@
       while true; do
         if [ "$(xrandr)" != "$last" ]; then
           xrandr --output Virtual-1 --auto
-          ${config.nix-vm.vboxResize.afterResize}
+          ${config.machiyotl.vboxResize.afterResize}
           last="$(xrandr)"
         fi
         sleep 2

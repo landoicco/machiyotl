@@ -68,7 +68,7 @@
       # install.sh copies this to /etc/nixos on each new VM
       templates.default = {
         path = ./template;
-        description = "A VM's own flake, built on nix-vm";
+        description = "A VM's own flake, built on machiyotl";
       };
 
       # install.sh runs the disko pinned in flake.lock

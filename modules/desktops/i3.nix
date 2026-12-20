@@ -60,7 +60,7 @@
 
   # i3 has no wallpaper of its own; pick one with feh, redrawn to fit.
   # ~/.fehbg calls feh by name, which isn't on the service's PATH.
-  nix-vm.vboxResize.afterResize = ''[ -f "$HOME/.fehbg" ] && PATH=${pkgs.feh}/bin:$PATH sh "$HOME/.fehbg" || true'';
+  machiyotl.vboxResize.afterResize = ''[ -f "$HOME/.fehbg" ] && PATH=${pkgs.feh}/bin:$PATH sh "$HOME/.fehbg" || true'';
 
   # Keeps VS Code and Brave logins
   services.gnome.gnome-keyring.enable = true;
