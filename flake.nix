@@ -74,6 +74,13 @@
       # install.sh runs the disko pinned in flake.lock
       packages.x86_64-linux.disko = disko.packages.x86_64-linux.disko;
 
+      # For working on this repo: `nix develop` gives gh for pull requests
+      devShells.x86_64-linux.default =
+        let
+          pkgs = nixpkgs.legacyPackages.x86_64-linux;
+        in
+        pkgs.mkShell { packages = [ pkgs.gh ]; };
+
       # Not installed anywhere: `nix flake check` evaluates each desktop
       nixosConfigurations = nixpkgs.lib.genAttrs desktops (
         desktop:

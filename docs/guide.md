@@ -132,6 +132,7 @@ i3 or polybar config.
 
 Work in your own clone, never from a VM:
 
+- 🧑‍💻 `nix develop` gives a shell with `gh`, for pull requests.
 - 🧩 New tool for every VM: a module in `modules/features` with its
   `nix-vm.<name>.enable` option, turned on in `profiles/development.nix`.
 - 📝 Doom, p10k or Claude Code changes worth keeping: copy them from a VM to
