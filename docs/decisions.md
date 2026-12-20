@@ -123,3 +123,10 @@ Big technical decisions live as ADRs in [docs/adr/](adr/README.md).
 - **Context:** the cursor fix ships unverified and needs tracking.
 - **Decision:** open problems are items in `docs/roadmap.md`, not GitHub issues.
 - **Why:** the state lives in the repo, so a session on any VM sees it.
+
+### D-021 · 2026-12-20 · 🧊 Renamed from nix-vm to machiyotl
+- **Status:** Accepted
+- **Context:** the repo is a portfolio project and needed a better name.
+- **Decision:** `machiyotl`, Nahuatl for "a model to draw from", for the repo, the option namespace (`machiyotl.<feature>`), the VM template's input and the default hostname. Earlier entries and ADRs keep the old name.
+- **Why:** the author names projects in Nahuatl, and every VM is drawn from this one.
+- **Rejected:** `machiyo`, the bare stem, isn't a dictionary entry.

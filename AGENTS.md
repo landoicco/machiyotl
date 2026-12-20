@@ -1,4 +1,4 @@
-# nix-vm
+# machiyotl
 
 NixOS bootstrap for disposable VirtualBox VMs: a flake with modules, profiles and a template
 that each VM's own flake in `/etc/nixos` builds on. See [README.md](README.md) and [docs/guide.md](docs/guide.md).
@@ -7,7 +7,7 @@ that each VM's own flake in `/etc/nixos` builds on. See [README.md](README.md) a
 - `flake.nix`: exports `nixosModules`, the VM template, disko, a devShell, and one
   `nixosConfiguration` per desktop that only CI evaluates.
 - `modules/core.nix`, `modules/disk.nix`: base system and disko layout.
-- `modules/features/`: one file per feature, toggled by `nix-vm.<feature>.enable`.
+- `modules/features/`: one file per feature, toggled by `machiyotl.<feature>.enable`.
 - `modules/desktops/`: one module per desktop, plus polybar and the VirtualBox resize helper.
 - `profiles/`: turn features on with `mkDefault`.
 - `template/`: the flake `install.sh` copies to each VM's `/etc/nixos`.
