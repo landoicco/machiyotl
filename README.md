@@ -25,4 +25,5 @@ sudo bash install.sh   # asks for the desktop and hostname
 ## 📚 Docs
 
 - 📖 [Guide](docs/guide.md): create, install, use and delete a VM
-- 🧭 [Decisions](docs/decisions.md)
+- 🗺️ [Roadmap](docs/roadmap.md): where it stands and what's next
+- 🧭 [Decisions](docs/decisions.md) and [ADRs](docs/adr/README.md)
