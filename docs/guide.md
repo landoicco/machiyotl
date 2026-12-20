@@ -15,7 +15,7 @@
 Boot the ISO; it logs you in as `nixos` with network already up. Then:
 
 ```bash
-curl -LO https://raw.githubusercontent.com/landoicco/nix-vm/main/install.sh
+curl -LO https://raw.githubusercontent.com/landoicco/machiyotl/main/install.sh
 less install.sh         # read it first: it erases /dev/sda
 sudo bash install.sh    # or skip the desktop menu: sudo bash install.sh kde
 ```
@@ -30,12 +30,12 @@ To install from a branch before merging it, take both the script and the
 flake from that branch:
 
 ```bash
-curl -LO https://raw.githubusercontent.com/landoicco/nix-vm/<branch>/install.sh
-sudo NIX_VM_REPO='github:landoicco/nix-vm?ref=<branch>' bash install.sh
+curl -LO https://raw.githubusercontent.com/landoicco/machiyotl/<branch>/install.sh
+sudo MACHIYOTL_REPO='github:landoicco/machiyotl?ref=<branch>' bash install.sh
 ```
 
 `<branch>` can also be a tag, e.g. `v1.1.0`. The VM's flake keeps following
-it; see "Follow the repo" below to point it back to `main`.
+it; see [Follow the repo](#-follow-the-repo) below to point it back to `main`.
 
 ## 3. 👋 First login
 
@@ -62,12 +62,12 @@ The i3 config comes from home-manager, with **Win** as the modifier
 | `Mod+f`           | Fullscreen on and off                     |
 | `Mod+Shift+e`     | Log out                                   |
 
-- 🖼️ Wallpaper: run `nitrogen` (`Mod+d`), add a folder and pick an image with
-  **Zoomed Fill**; it stays across logins.
+- 🖼️ Wallpaper: run `feh --bg-fill <image>` in a terminal; it stays across
+  logins.
 - 📁 Files: `pcmanfm`. There is no trash: deleting is for good.
 - 🎨 polybar colors are Gruvbox; change any of `bg`, `surface`, `fg`,
   `muted`, `dim` or `accent` in `configuration.nix`, e.g.
-  `nix-vm.polybar.colors.accent = "#83a598";`.
+  `machiyotl.polybar.colors.accent = "#83a598";`.
 
 ## 4. 🔁 Day to day
 
@@ -76,7 +76,7 @@ The i3 config comes from home-manager, with **Win** as the modifier
 ```
 /etc/nixos/
   flake.nix                    # development profile, desktop and hostname
-  flake.lock                   # pinned nix-vm and nixpkgs versions
+  flake.lock                   # pinned machiyotl and nixpkgs versions
   hardware-configuration.nix   # generated at install
   configuration.nix            # this VM's own changes
 ```
@@ -91,7 +91,7 @@ sudo git -C /etc/nixos commit -am "Add btop"
 
 - A new file in `/etc/nixos` needs `sudo git -C /etc/nixos add <file>`;
   Nix ignores untracked files.
-- Turn off a feature of the profile with, e.g., `nix-vm.docker.enable = false;`.
+- Turn off a feature of the profile with, e.g., `machiyotl.docker.enable = false;`.
 - 🤖 AI tools are off by default: uncomment their line and rebuild. For
   Claude Code, run `claude` and log in; its config is copied to `~/.claude` once.
 - Something broke? Pick an older generation in GRUB, or run
@@ -99,22 +99,22 @@ sudo git -C /etc/nixos commit -am "Add btop"
 
 ### 📥 Follow the repo
 
-Get the latest nix-vm (and the nixpkgs it pins), then rebuild:
+Get the latest machiyotl (and the nixpkgs it pins), then rebuild:
 
 ```bash
-sudo nix flake update nix-vm --flake /etc/nixos
+sudo nix flake update machiyotl --flake /etc/nixos
 sudo nixos-rebuild switch
-sudo git -C /etc/nixos commit -am "Update nix-vm"
+sudo git -C /etc/nixos commit -am "Update machiyotl"
 ```
 
-To follow another branch, set `inputs.nix-vm.url` in `/etc/nixos/flake.nix`
+To follow another branch, set `inputs.machiyotl.url` in `/etc/nixos/flake.nix`
 and run the same commands:
 
 ```nix
-inputs.nix-vm.url = "github:landoicco/nix-vm?ref=<branch>";
+inputs.machiyotl.url = "github:landoicco/machiyotl?ref=<branch>";
 ```
 
-Once it is merged, go back to `github:landoicco/nix-vm`. With a tag
+Once it is merged, go back to `github:landoicco/machiyotl`. With a tag
 (`?ref=v1.1.0`), updates stay on that release until you change it. The VM
 only sees commits already pushed to GitHub.
 
@@ -132,10 +132,12 @@ i3 or polybar config.
 
 Work in your own clone, never from a VM:
 
+- 🧑‍💻 `nix develop` gives a shell with `gh`, for pull requests.
 - 🧩 New tool for every VM: a module in `modules/features` with its
-  `nix-vm.<name>.enable` option, turned on in `profiles/development.nix`.
+  `machiyotl.<name>.enable` option, turned on in `profiles/development.nix`.
 - 📝 Doom, p10k or Claude Code changes worth keeping: copy them from a VM to
-  `config/` by hand.
+  `config/` by hand. A new file under `config/claude` also needs its path in
+  the list in `modules/features/claude-code.nix`.
 - 🔄 Update pinned packages: `nix flake update`; only Claude Code and Cursor:
   `nix flake update nixpkgs-unstable`.
 - ✅ Before committing: `nix flake check --no-build "path:$PWD"`. CI runs

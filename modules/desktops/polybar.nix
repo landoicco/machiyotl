@@ -1,9 +1,9 @@
 # Polybar for i3: workspaces, window title, CPU, memory, disk, network and clock.
-# Override a color from a VM's flake, e.g. nix-vm.polybar.colors.accent = "#83a598";
+# Override a color from a VM's flake, e.g. machiyotl.polybar.colors.accent = "#83a598";
 { config, lib, ... }:
 
 let
-  colors = config.nix-vm.polybar.colors;
+  colors = config.machiyotl.polybar.colors;
   # Nerd Font glyphs, all in MesloLGS NF
   icon = glyph: {
     prefix.text = "${glyph} ";
@@ -11,14 +11,14 @@ let
   };
 in
 {
-  options.nix-vm.polybar.colors = lib.mkOption {
+  options.machiyotl.polybar.colors = lib.mkOption {
     type = lib.types.attrsOf lib.types.str;
     description = "Bar colors; each one can be overridden on its own.";
   };
 
   config = {
     # Gruvbox dark; mkDefault lets a VM override single colors
-    nix-vm.polybar.colors = lib.mapAttrs (_: lib.mkDefault) {
+    machiyotl.polybar.colors = lib.mapAttrs (_: lib.mkDefault) {
       bg = "#282828";
       surface = "#3c3836";
       fg = "#ebdbb2";

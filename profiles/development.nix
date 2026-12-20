@@ -3,7 +3,7 @@
 { lib, ... }:
 
 {
-  nix-vm = {
+  machiyotl = {
     cli.enable = lib.mkDefault true;
     docker.enable = lib.mkDefault true;
     emacs.enable = lib.mkDefault true;

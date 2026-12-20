@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 320" width="1280" height="320" role="img" aria-label="machiyotl: a NixOS recipe for disposable dev VMs">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f1f8fc"/>
+      <stop offset="1" stop-color="#d8ecf7"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="320" rx="16" fill="url(#bg)" stroke="#c3dceb" stroke-width="2"/>
+
+  <polygon points="190,95 251,130 190,165 129,130" fill="#9fd3f0"/>
+  <polygon points="129,130 190,165 190,235 129,200" fill="#4b9cc9"/>
+  <polygon points="190,165 251,130 251,200 190,235" fill="#2a6f99"/>
+
+  <g fill="none" stroke="#4b9cc9" stroke-width="2.5" stroke-linejoin="round">
+    <path d="M251,150 C275,150 280,110 296,110" stroke-dasharray="3 6" stroke-linecap="round"/>
+    <path d="M251,185 C275,185 280,225 296,225" stroke-dasharray="3 6" stroke-linecap="round"/>
+    <g stroke-dasharray="7 5">
+      <polygon points="330,74 361,92 361,128 330,146 299,128 299,92"/>
+      <polyline points="299,92 330,110 361,92"/>
+      <line x1="330" y1="110" x2="330" y2="146"/>
+      <polygon points="330,189 361,207 361,243 330,261 299,243 299,207"/>
+      <polyline points="299,207 330,225 361,207"/>
+      <line x1="330" y1="225" x2="330" y2="261"/>
+    </g>
+  </g>
+
+  <text x="420" y="158" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="92" font-weight="700" fill="#0f2a3d" letter-spacing="1">machiyotl</text>
+  <text x="422" y="214" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="34" fill="#2f5d7a">A NixOS recipe for disposable dev VMs</text>
+  <text x="422" y="258" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="23" fill="#5a86a3">Nahuatl · a model to draw from</text>
+</svg>

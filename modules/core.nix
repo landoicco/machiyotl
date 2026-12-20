@@ -19,7 +19,7 @@
   boot.loader.grub.configurationLimit = 5;
 
   # Each VM's flake sets its own
-  networking.hostName = lib.mkDefault "nix-vm";
+  networking.hostName = lib.mkDefault "machiyotl";
   networking.networkmanager.enable = true;
 
   time.timeZone = "America/Mexico_City";
@@ -58,15 +58,6 @@
   # Color emoji; any monochrome emoji font (e.g. Symbola) would win in Alacritty
   fonts.packages = [ pkgs.noto-fonts-color-emoji ];
   fonts.fontconfig.defaultFonts.emoji = [ "Noto Color Emoji" ];
-
-  # Same cursor on every desktop
-  home-manager.users.licaza.home.pointerCursor = {
-    package = pkgs.adwaita-icon-theme;
-    name = "Adwaita";
-    size = 24;
-    x11.enable = true;
-    gtk.enable = true;
-  };
 
   nixpkgs.config.allowUnfree = true;
 
