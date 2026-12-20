@@ -1,51 +1,113 @@
 # 🧭 Decisions
 
-## 🧱 Structure
+Big technical decisions live as ADRs in [docs/adr/](adr/README.md).
 
-- 📚 The repo is a base, not a machine: it exports `nixosModules` and a flake template.
-- 🏠 Each VM has its own flake in `/etc/nixos`, with nix-vm as an input.
-- 📍 `/etc/nixos` is root-owned and a local git repo with no remote; `nixos-rebuild switch` needs no arguments.
-- ✍️ A VM's own changes go in its `configuration.nix`; the repo is never edited from a VM.
-- 🧩 One file per feature in `modules/features`, holding both its NixOS and home-manager parts, toggled by `nix-vm.<feature>.enable`.
-- 🎛️ Profiles turn features on with `mkDefault`, so a VM can turn any off; for now there is one, `development`.
-- 🖥️ One module per desktop: `xfce`, `kde`, `gnome`, `i3`.
-- 🪟 i3 is the light desktop: X11 runs well in VirtualBox, while Wayland compositors like Hyprland need real 3D acceleration. home-manager writes its config (default keys on Win), with dmenu, Alacritty, feh for the wallpaper and PCManFM, the lightest GTK file manager; i3 itself splits the screen, so no tmux.
-- 📊 polybar replaces i3bar: one process with built-in modules only, no scripts. Workspaces come from EWMH (`internal/xworkspaces`), so nixpkgs' cached polybar works without i3 support. No compositor, so no rounded or floating bar. One layout; colors are a `nix-vm.polybar.colors` option.
-- 🪶 No flake-parts: a plain flake is enough for one system and a few outputs.
+### D-001 · 2026-11-19 · 🪟 i3 is the light desktop
+- **Status:** Accepted
+- **Context:** a desktop that runs well in VirtualBox without 3D acceleration.
+- **Decision:** i3 on X11. home-manager writes its config (default keys on Win), with dmenu, Alacritty, feh for the wallpaper and PCManFM; i3 itself splits the screen, so no tmux.
+- **Why:** X11 runs well in VirtualBox; PCManFM is the lightest GTK file manager.
+- **Rejected:** Wayland compositors like Hyprland, they need real 3D acceleration.
 
-## 📌 Reproducibility
+### D-002 · 2026-11-19 · 📊 polybar replaces i3bar
+- **Status:** Accepted
+- **Context:** i3 needs a status bar.
+- **Decision:** polybar, one process with built-in modules only, no scripts. Workspaces come from EWMH (`internal/xworkspaces`). One layout; colors are a `nix-vm.polybar.colors` option. No compositor, so no rounded or floating bar.
+- **Why:** with EWMH, nixpkgs' cached polybar works without i3 support.
 
-- 🔒 `flake.lock` is in git: every VM starts from the same pinned versions.
-- 🔄 Updates are deliberate: `nix flake update` in the repo, test, commit; each VM follows with `nix flake update nix-vm`.
-- ✅ CI (GitHub Actions, `cachix/install-nix-action`) runs `nix flake check --no-build` on every pull request and push to `main`; it evaluates, it does not build.
-- 🧪 install.sh locks the VM's flake before installing, so Nix never sees it change mid-install.
-- 🔧 Hardware comes from `nixos-generate-config --no-filesystems`, kept in the VM's `/etc/nixos`; no `--impure`.
-- 💽 disko partitions the disk from `modules/disk.nix`.
-- 📅 `stateVersion` lives in each VM's `configuration.nix`: set at install, never changed.
-- 🏷️ Track stable (`nixos-26.11`, `release-26.11`); on each NixOS release, bump both and the template's `stateVersion`.
-- 🤖 The one exception: Claude Code and Cursor come from a `nixpkgs-unstable` input, through an overlay, to stay close to their fast upstream releases. Still pinned in `flake.lock`; nixpkgs turns off their self-updaters. Not the official installers, which update outside the lock.
+### D-003 · 2026-11-18 · 🪶 No flake-parts
+- **Status:** Accepted
+- **Context:** how to structure the flake's outputs.
+- **Decision:** a plain flake.
+- **Why:** enough for one system and a few outputs.
+- **Rejected:** flake-parts, not needed at this size.
 
-## 🖥️ VMs
+### D-004 · 2026-11-18 · 🔒 Pinned versions, deliberate updates
+- **Status:** Accepted
+- **Context:** every VM should start from the same versions.
+- **Decision:** `flake.lock` is in git. Updates are `nix flake update` in the repo, test, commit; each VM follows with `nix flake update nix-vm`.
+- **Why:** no VM changes unless the repo does first.
 
-- 🧊 VMs are disposable: nothing machine-specific lives in this repo.
-- 🥾 BIOS only: GPT with a BIOS boot partition for GRUB, root and 4 GiB swap on `/dev/sda`.
-- 🪪 install.sh asks for the hostname (`nix-vm` by default) and writes it to the VM's `flake.nix`, which names its configuration after it; the user is always `licaza`.
-- 🛡️ VMs are isolated from the host: no shared clipboard, drag and drop or folders.
-- 📦 Guest Additions are on, since `nixos-generate-config` enables them on VirtualBox.
+### D-005 · 2026-11-19 · ✅ CI evaluates, it doesn't build
+- **Status:** Accepted
+- **Context:** catch broken configurations before they reach `main`.
+- **Decision:** GitHub Actions (`cachix/install-nix-action`) runs `nix flake check --no-build` on every pull request and push to `main`.
+- **Why:** evaluating catches most breakage without building whole systems.
 
-## 🧰 Tools
+### D-006 · 2026-11-18 · 🧪 install.sh locks the VM's flake first
+- **Status:** Accepted
+- **Context:** the VM's flake is created during install.
+- **Decision:** install.sh locks it before installing.
+- **Why:** Nix never sees it change mid-install.
 
-- 🏠 home-manager as a NixOS module, only for per-user settings: zsh, user folders, and i3 and polybar.
-- 🖱️ Each desktop keeps its own mouse cursor (Breeze on KDE, Adwaita on GNOME). Only i3, which has none, gets Adwaita, set on its root window with `xsetroot` at startup, since `none+i3` never runs `~/.xsession`.
-- 📧 The git identity is set system-wide (`/etc/gitconfig`), so `sudo git` commits in `/etc/nixos` carry it too.
-- 📁 Doom and p10k configs are plain files copied once to `~/.config/doom` and `~/.p10k.zsh`.
-- 🧠 Doom uses tree-sitter but no LSP; language tooling comes from each project's flake.
-- 🧩 VS Code is installed only; extensions and settings are unmanaged.
-- 🤖 Claude Code is opt-in (`nix-vm.claudeCode.enable`, commented out in the template), not in the profile. Its `CLAUDE.md`, `settings.json`, the `batch-limit` hook, the `docs-gardener` agent and the `handoff` skill are copied to `~/.claude` on the first rebuild that finds each file missing, so Claude and the user can edit them; credentials, memory and plugins stay out of the repo, and each VM logs in once.
-- 🖱️ Cursor is opt-in the same way (`nix-vm.cursor.enable`); like VS Code, its settings and extensions are unmanaged.
-- 🧹 Weekly Nix GC (older than 7 days), store optimisation and Docker auto-prune, unused images included (`--all`).
+### D-007 · 2026-11-18 · 🔧 Hardware config without filesystems
+- **Status:** Accepted
+- **Context:** each VM needs its hardware config; disko already defines the disks.
+- **Decision:** `nixos-generate-config --no-filesystems`, kept in the VM's `/etc/nixos`.
+- **Why:** no `--impure` needed.
 
-## 🔐 Privacy
+### D-008 · 2026-11-18 · 📅 stateVersion per VM
+- **Status:** Accepted
+- **Context:** `stateVersion` must match the release a system was installed with.
+- **Decision:** it lives in each VM's `configuration.nix`, set at install and never changed.
+- **Why:** existing VMs keep theirs when the template's is bumped.
 
-- 🔒 No secrets in this repo; the user password is set during install.
-- 📧 The git identity (name and email) is public on purpose.
+### D-009 · 2026-11-19 · 🪪 Hostname asked at install, fixed user
+- **Status:** Accepted
+- **Context:** VMs need distinct names.
+- **Decision:** install.sh asks for the hostname (`nix-vm` by default) and writes it to the VM's `flake.nix`, which names its configuration after it. The user is always `licaza`.
+- **Why:** the configuration name follows the hostname, so `nixos-rebuild switch` needs no arguments.
+
+### D-010 · 2026-11-15 · 🛡️ Isolated VMs, Guest Additions on
+- **Status:** Accepted
+- **Context:** how much the VM shares with the host.
+- **Decision:** no shared clipboard, drag and drop or folders. Guest Additions are on.
+- **Why:** isolation from the host; `nixos-generate-config` enables Guest Additions on VirtualBox.
+
+### D-011 · 2026-11-20 · 🖱️ Each desktop keeps its own cursor
+- **Status:** Accepted
+- **Context:** a shared Adwaita cursor from `home.pointerCursor` never applied: it only writes files, while Plasma reads `kcminputrc` and GNOME reads dconf.
+- **Decision:** each desktop keeps its own (Breeze on KDE, Adwaita on GNOME). Only i3, which has none, gets Adwaita, set on its root window with `xsetroot` at startup.
+- **Why:** `none+i3` never runs `~/.xsession`, where home-manager's own `xsetroot` lives.
+
+### D-012 · 2026-11-15 · 📧 Public, system-wide git identity
+- **Status:** Accepted
+- **Context:** commits are made both as the user and with `sudo git` in `/etc/nixos`.
+- **Decision:** the git identity (name and email) is set in `/etc/gitconfig` and is public on purpose.
+- **Why:** `sudo git` commits carry it too.
+
+### D-013 · 2026-11-15 · 📁 User configs copied once
+- **Status:** Accepted
+- **Context:** Doom, p10k and Claude Code configs change often, by hand or by Claude.
+- **Decision:** plain files copied once: Doom to `~/.config/doom`, p10k to `~/.p10k.zsh`, and Claude Code's `CLAUDE.md`, `settings.json`, hook, agent and skill to `~/.claude`, each on the first rebuild that finds it missing.
+- **Why:** edits made on the VM survive rebuilds.
+
+### D-014 · 2026-11-15 · 🧠 Doom without LSP
+- **Status:** Accepted
+- **Context:** editor support for many languages.
+- **Decision:** Doom uses tree-sitter but no LSP.
+- **Why:** language tooling comes from each project's flake.
+
+### D-015 · 2026-11-15 · 🧩 VS Code and Cursor unmanaged
+- **Status:** Accepted
+- **Context:** editors with their own settings and extension sync.
+- **Decision:** VS Code and Cursor are only installed; their extensions and settings are unmanaged.
+- **Why:** keeps the repo minimal.
+
+### D-016 · 2026-11-20 · 🤖 Claude Code and Cursor are opt-in
+- **Status:** Accepted
+- **Context:** not every VM needs AI tools.
+- **Decision:** `nix-vm.claudeCode.enable` and `nix-vm.cursor.enable`, commented out in the template, not in the profile. Credentials, memory and plugins stay out of the repo; each VM logs in once.
+- **Why:** a VM turns them on only when it needs them.
+
+### D-017 · 2026-11-15 · 🧹 Self-cleaning VMs
+- **Status:** Accepted
+- **Context:** disposable VMs have small disks.
+- **Decision:** weekly Nix GC (older than 7 days), store optimisation and Docker auto-prune, unused images included (`--all`).
+- **Why:** the disk doesn't fill up over time.
+
+### D-018 · 2026-11-15 · 🔐 No secrets in the repo
+- **Status:** Accepted
+- **Context:** the repo is public.
+- **Decision:** no secrets in it; the user password is set during install.
+- **Why:** nothing in git can leak.
