@@ -1,17 +1,33 @@
 # 🧊 nix-vm
 
-NixOS development environment bootstrap for disposable VMs.
+NixOS bootstrap for disposable VirtualBox development VMs: boot the minimal ISO,
+run one script, and get a complete desktop with the same tools every time.
+
+## 🧊 How it uses Nix
+
+- A flake exports NixOS modules, a profile and a VM template. Each VM has its own
+  small flake in `/etc/nixos` that imports them, so a VM can add or drop things
+  without touching this repo.
+- Every tool is a module with a `nix-vm.<name>.enable` option; the `development`
+  profile turns them on with `mkDefault`, and a VM can switch any off.
+- [disko](https://github.com/nix-community/disko) partitions the disk and
+  home-manager handles per-user settings (shell, i3, polybar).
+- Versions are pinned in `flake.lock` and change only when the repo is updated
+  and a VM runs `nix flake update nix-vm`. Claude Code and Cursor come from
+  `nixpkgs-unstable`, pinned the same way.
+- CI evaluates every desktop's configuration with `nix flake check --no-build`.
+- `nix develop` gives the shell used to work on the repo.
+
+Scope: one maintainer, x86_64 VirtualBox VMs with BIOS boot. It isn't meant for
+real hardware (see [ADR 0004](docs/adr/0004-disposable-virtualbox-vms.md)).
 
 ## 📦 What you get
 
 - 🖥️ Desktop of choice: XFCE, KDE, GNOME or i3
-- 🐚 zsh + Powerlevel10k, with history substring search
-- ✍️ Doom Emacs and VS Code
-- 🐳 Docker, git and Brave
-- 🧰 CLI basics: zip, unzip, htop, tree, jq, file
-- 🤖 Optional Claude Code, with its config ready, and Cursor
+- 🐚 zsh + Powerlevel10k; ✍️ Doom Emacs and VS Code
+- 🐳 Docker, git and Brave, plus basic CLI tools
+- 🤖 Optional Claude Code (with its config) and Cursor
 - 🧹 Self-cleaning: weekly Nix GC and Docker prune
-- 📌 Pinned versions, and each VM's own flake in `/etc/nixos` for its changes
 
 ## 🚀 Quick start
 

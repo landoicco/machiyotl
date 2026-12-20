@@ -35,7 +35,7 @@ sudo NIX_VM_REPO='github:landoicco/nix-vm?ref=<branch>' bash install.sh
 ```
 
 `<branch>` can also be a tag, e.g. `v1.1.0`. The VM's flake keeps following
-it; see "Follow the repo" below to point it back to `main`.
+it; see [Follow the repo](#-follow-the-repo) below to point it back to `main`.
 
 ## 3. 👋 First login
 

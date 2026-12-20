@@ -79,7 +79,7 @@ Big technical decisions live as ADRs in [docs/adr/](adr/README.md).
 ### D-013 · 2026-11-15 · 📁 User configs copied once
 - **Status:** Accepted
 - **Context:** Doom, p10k and Claude Code configs change often, by hand or by Claude.
-- **Decision:** plain files copied once: Doom to `~/.config/doom`, p10k to `~/.p10k.zsh`, and Claude Code's `CLAUDE.md`, `settings.json`, hook, agent and skill to `~/.claude`, each on the first rebuild that finds it missing.
+- **Decision:** plain files copied once. install.sh copies Doom to `~/.config/doom` and p10k to `~/.p10k.zsh` at install; Claude Code's `CLAUDE.md`, `settings.json`, hook, agent and skill go to `~/.claude`, each on the first rebuild that finds it missing.
 - **Why:** edits made on the VM survive rebuilds.
 
 ### D-014 · 2026-11-15 · 🧠 Doom without LSP

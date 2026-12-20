@@ -31,13 +31,13 @@
         # Bindings are sorted, so Mod+0 would make i3 start on workspace 10
         defaultWorkspace = "workspace number 1";
         bars = [ ];
-        # Also after Mod+Shift+r, so the bar comes back with i3
         startup = [
           # The root window keeps X's default cursor otherwise
           {
             command = "${pkgs.xsetroot}/bin/xsetroot -cursor_name left_ptr";
             notification = false;
           }
+          # always: also after Mod+Shift+r, so the bar comes back with i3
           {
             command = "systemctl --user restart polybar";
             always = true;
