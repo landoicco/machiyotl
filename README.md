@@ -1,4 +1,4 @@
-# 🧊 machiyotl
+<p align="center"><img src="docs/assets/banner.svg" alt="machiyotl: a NixOS recipe for disposable dev VMs" width="100%"></p>
 
 *[machiyotl](https://gdn.iib.unam.mx/diccionario/machiyotl/113564)* (Nahuatl):
 "ejemplo o dechado de donde sacamos", a model to draw from (Molina, 1571).
