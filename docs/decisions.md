@@ -130,3 +130,10 @@ Big technical decisions live as ADRs in [docs/adr/](adr/README.md).
 - **Decision:** `machiyotl`, Nahuatl for "a model to draw from", for the repo, the option namespace (`machiyotl.<feature>`), the VM template's input and the default hostname. Earlier entries and ADRs keep the old name.
 - **Why:** the author names projects in Nahuatl, and every VM is drawn from this one.
 - **Rejected:** `machiyo`, the bare stem, isn't a dictionary entry.
+
+### D-022 · 2026-12-20 · 🏷️ The daily-use VM follows tags
+- **Status:** Accepted
+- **Context:** a VM following `main` picks up every merged change on `nix flake update`.
+- **Decision:** the daily-use VM sets `inputs.machiyotl.url` to a release tag (`?ref=vX.Y.Z`) and moves to a new tag on purpose. Disposable test VMs can follow `main` or a branch.
+- **Why:** the VM used every day only changes when a release is chosen.
+- **Rejected:** following `main`, any merge would reach it on the next update.

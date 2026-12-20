@@ -22,6 +22,9 @@
 - PR descriptions live in `pr-body.md` at the repo root, which must be
   git-ignored (add it to `.gitignore` if missing). Keep it up to date as the
   PR evolves; never write it elsewhere (e.g. a scratchpad).
+- Before suggesting a merge, remind me of what's missing on the branch:
+  `/handoff` as the last commit (the roadmap's "Now" shows the final state),
+  and a docs-gardener review if the PR changed docs or comments.
 - Never create or edit PRs yourself: suggest me the exact command, reading the
   description from `pr-body.md`:
   - GitHub (`gh`):
