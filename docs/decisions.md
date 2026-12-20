@@ -111,3 +111,15 @@ Big technical decisions live as ADRs in [docs/adr/](adr/README.md).
 - **Context:** the repo is public.
 - **Decision:** no secrets in it; the user password is set during install.
 - **Why:** nothing in git can leak.
+
+### D-019 · 2026-12-20 · 🧑‍💻 A devShell with only gh
+- **Status:** Accepted
+- **Context:** pull requests are made with `gh`, which isn't installed system-wide.
+- **Decision:** `devShells.x86_64-linux.default` in `flake.nix`, with only `gh`.
+- **Why:** tooling stays minimal and scoped to working on the repo.
+
+### D-020 · 2026-12-20 · 🗺️ Open problems live in the roadmap
+- **Status:** Accepted
+- **Context:** the cursor fix ships unverified and needs tracking.
+- **Decision:** open problems are items in `docs/roadmap.md`, not GitHub issues.
+- **Why:** the state lives in the repo, so a session on any VM sees it.
