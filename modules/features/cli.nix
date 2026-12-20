@@ -7,9 +7,9 @@
 }:
 
 {
-  options.nix-vm.cli.enable = lib.mkEnableOption "CLI basics";
+  options.machiyotl.cli.enable = lib.mkEnableOption "CLI basics";
 
-  config = lib.mkIf config.nix-vm.cli.enable {
+  config = lib.mkIf config.machiyotl.cli.enable {
     environment.systemPackages = with pkgs; [
       zip
       unzip

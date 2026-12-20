@@ -8,9 +8,9 @@
 }:
 
 {
-  options.nix-vm.cursor.enable = lib.mkEnableOption "Cursor";
+  options.machiyotl.cursor.enable = lib.mkEnableOption "Cursor";
 
-  config = lib.mkIf config.nix-vm.cursor.enable {
+  config = lib.mkIf config.machiyotl.cursor.enable {
     environment.systemPackages = [ pkgs.code-cursor ];
   };
 }

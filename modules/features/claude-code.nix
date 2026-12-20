@@ -9,9 +9,9 @@
 }:
 
 {
-  options.nix-vm.claudeCode.enable = lib.mkEnableOption "Claude Code";
+  options.machiyotl.claudeCode.enable = lib.mkEnableOption "Claude Code";
 
-  config = lib.mkIf config.nix-vm.claudeCode.enable {
+  config = lib.mkIf config.machiyotl.claudeCode.enable {
     environment.systemPackages = [ pkgs.claude-code ];
 
     # Only when missing, so edits made by Claude or by hand survive rebuilds.

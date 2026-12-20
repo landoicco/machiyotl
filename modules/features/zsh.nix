@@ -7,9 +7,9 @@
 }:
 
 {
-  options.nix-vm.zsh.enable = lib.mkEnableOption "zsh with Powerlevel10k";
+  options.machiyotl.zsh.enable = lib.mkEnableOption "zsh with Powerlevel10k";
 
-  config = lib.mkIf config.nix-vm.zsh.enable {
+  config = lib.mkIf config.machiyotl.zsh.enable {
     # Makes zsh a valid login shell
     programs.zsh.enable = true;
     users.users.licaza.shell = pkgs.zsh;

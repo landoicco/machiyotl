@@ -7,9 +7,9 @@
 }:
 
 {
-  options.nix-vm.emacs.enable = lib.mkEnableOption "Emacs with Doom's tools";
+  options.machiyotl.emacs.enable = lib.mkEnableOption "Emacs with Doom's tools";
 
-  config = lib.mkIf config.nix-vm.emacs.enable {
+  config = lib.mkIf config.machiyotl.emacs.enable {
     environment.systemPackages = with pkgs; [
       emacs
       ripgrep

@@ -7,9 +7,9 @@
 }:
 
 {
-  options.nix-vm.guiApps.enable = lib.mkEnableOption "VS Code and Brave";
+  options.machiyotl.guiApps.enable = lib.mkEnableOption "VS Code and Brave";
 
-  config = lib.mkIf config.nix-vm.guiApps.enable {
+  config = lib.mkIf config.machiyotl.guiApps.enable {
     environment.systemPackages = with pkgs; [
       vscode
       brave
